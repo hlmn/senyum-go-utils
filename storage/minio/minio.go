@@ -209,3 +209,7 @@ func (m Minio) DeleteFile(bucket, path string) (err error) {
 
 	return nil
 }
+
+func (m Minio) GetObject(ctx context.Context, bucket, path string) (io.ReadCloser, error) {
+	return m.client.GetObject(ctx, bucket, path, minio.GetObjectOptions{})
+}
